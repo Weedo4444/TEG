@@ -12,7 +12,7 @@ Course project for "Technologie generatywne" (PJATK). Work in progress.
 | Part | State |
 |---|---|
 | Tool wrappers: simulate with `iverilog`/`vvp`, synthesize with `yosys` | done, tested |
-| Spec agent (description to structured spec) | planned |
+| Spec agent (description to structured spec), `python -m hdloop "..."` | done, tested with a fake model; not yet run against a real model |
 | Coder and Verifier agents in a LangGraph loop | planned |
 | RAG over Nexys A7 constraints and HDL examples | planned |
 | Human approval step and programming the board with Vivado | planned |

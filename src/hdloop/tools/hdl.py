@@ -14,7 +14,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from hdloop.schemas import SimulationResult, SynthesisResult
+from hdloop.schemas import SimulationResult, SynthesisResult, is_identifier
 
 PASS_MARKER = "TEST PASSED"
 FAIL_MARKER = "TEST FAILED"
@@ -22,7 +22,6 @@ MAX_OUTPUT_CHARS = 4000
 DEFAULT_SIM_TIMEOUT_S = 30
 DEFAULT_SYNTH_TIMEOUT_S = 60
 
-_IDENTIFIER = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 _LUT_CELL = re.compile(r"LUT\d")
 _FLIP_FLOP_CELL = re.compile(r"FD[A-Z]*")
 
@@ -169,5 +168,5 @@ def count_resources(cells: dict[str, int]) -> tuple[int, int]:
 
 
 def _validate_identifier(name: str) -> None:
-    if not _IDENTIFIER.fullmatch(name):
+    if not is_identifier(name):
         raise ValueError(f"{name!r} is not a plain Verilog module name")
