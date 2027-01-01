@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Tools and caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDEs
+.idea/
+.vscode/
+
+# HDL simulation and Vivado artifacts
+*.vvp
+*.vcd
+*.fst
+.Xil/
+vivado*.jou
+vivado*.log
+vivado*.str
+
+# OS
+.DS_Store
+Thumbs.db
