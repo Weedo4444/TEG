@@ -103,3 +103,17 @@ class HdlSpec(BaseModel):
         if not scenarios:
             raise ValueError("at least one test scenario is required")
         return scenarios
+
+
+class CodeBundle(BaseModel):
+    """A Verilog design together with the self-checking testbench written for it."""
+
+    design: str = Field(description="Complete Verilog source of the module, nothing else.")
+    testbench: str = Field(description="Complete Verilog source of the testbench module `tb`.")
+
+    @field_validator("design", "testbench")
+    @classmethod
+    def _not_blank(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("source code must not be empty")
+        return value

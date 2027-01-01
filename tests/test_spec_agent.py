@@ -102,7 +102,7 @@ def test_cli_prints_the_spec_as_json(monkeypatch, capsys):
         cli, "build_spec_agent", lambda model: RunnableLambda(lambda _: make_spec())
     )
 
-    assert cli.main(["licznik 4-bitowy"]) == 0
+    assert cli.main(["licznik 4-bitowy", "--spec-only"]) == 0
 
     assert '"module_name": "counter"' in capsys.readouterr().out
 

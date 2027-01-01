@@ -28,6 +28,9 @@ src/hdloop/          package (src layout)
   schemas.py         pydantic models that cross tool and agent boundaries
   llm.py             builds the chat model from the settings
   agents/spec.py     Spec agent: description to HdlSpec (structured output)
+  agents/coder.py    Coder agent: HdlSpec (+ previous attempt and report) to CodeBundle
+  verify.py          Verifier: structural checks, simulation, synthesis; builds the feedback text
+  graph.py           LangGraph loop code -> verify -> code, stops when verified or at max_rounds
   tools/hdl.py       wrappers around iverilog, vvp and yosys
 tests/               pytest; tests/data holds small Verilog fixtures
 docs/                architecture notes

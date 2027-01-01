@@ -47,3 +47,22 @@ the real structured-output mode are unverified.
 Worked: TODO
 Did not work: TODO
 Fixed by hand: TODO
+
+### 2027-01-01: Coder agent and Coder <-> Verifier loop
+
+What the agent produced: `CodeBundle` (`schemas.py`), the Coder agent (`agents/coder.py`), the
+verifier (`verify.py`: structural checks, iverilog simulation, yosys synthesis, feedback text),
+the LangGraph loop with `max_rounds` (`graph.py`), a CLI that runs the whole pipeline, and tests
+(`test_coder_agent.py`, `test_graph.py`, `test_loop_integration.py`).
+
+How it was checked by the agent: lint and all 61 tests pass on Ubuntu (fake Coder, real
+iverilog and yosys). The Coder prompt has NOT been run against a real model, so how often the
+loop converges is unknown until the evaluation.
+
+Known weakness: the Coder writes both the design and its testbench, so a passing run proves the
+design agrees with its own testbench, not with the specification. The evaluation uses
+hand-written reference testbenches for that reason.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO
