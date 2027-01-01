@@ -31,3 +31,19 @@ They have not yet been run on the authors' Windows machine with OSS CAD Suite.
 Worked: TODO
 Did not work: TODO
 Fixed by hand: TODO
+
+### 2027-01-01: Spec agent
+
+What the agent produced: `HdlSpec` and `Port` models with validators (`schemas.py`), the Spec
+agent (`agents/spec.py`: prompt plus `with_structured_output`), `llm.py`, the command line entry
+point `python -m hdloop`, and `tests/test_spec_agent.py`. The identifier check was moved from
+`tools/hdl.py` into `schemas.py` so that tools and schemas share it.
+
+How it was checked by the agent: lint and all 39 tests pass on Ubuntu. The tests use a fake model.
+The schema was built offline against `ChatOpenAI`, so it is accepted by the LangChain wrapper.
+It has NOT been run against a real model, so the quality of the prompt and the behaviour under
+the real structured-output mode are unverified.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO

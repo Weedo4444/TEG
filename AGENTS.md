@@ -26,6 +26,8 @@ Run lint and tests before saying that a task is done.
 src/hdloop/          package (src layout)
   config.py          settings from environment variables
   schemas.py         pydantic models that cross tool and agent boundaries
+  llm.py             builds the chat model from the settings
+  agents/spec.py     Spec agent: description to HdlSpec (structured output)
   tools/hdl.py       wrappers around iverilog, vvp and yosys
 tests/               pytest; tests/data holds small Verilog fixtures
 docs/                architecture notes
