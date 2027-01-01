@@ -31,6 +31,8 @@ src/hdloop/          package (src layout)
   agents/coder.py    Coder agent: HdlSpec (+ previous attempt and report) to CodeBundle
   verify.py          Verifier: structural checks, simulation, synthesis; builds the feedback text
   graph.py           LangGraph loop code -> verify -> code, stops when verified or at max_rounds
+  evaluation/tasks.py  Loader for the evaluation tasks in evals/tasks (request, golden design,
+                     reference testbench, mutants)
   tools/hdl.py       wrappers around iverilog, vvp and yosys
 tests/               pytest; tests/data holds small Verilog fixtures
 docs/                architecture notes
@@ -59,3 +61,6 @@ cleanly and calls `$finish`. Details in `docs/architecture.md`.
   a test pass. If one looks wrong, say so and stop.
 - Do not claim that something works unless a command was run that shows it.
 - Record the use of agents in `AGENTS_REPORT.md` when you do a substantial piece of work.
+
+The reference testbenches in `evals/tasks/*/reference_tb.v` are the ground truth of the
+evaluation. Do not edit one to make a design or a test pass.

@@ -109,3 +109,7 @@ def test_cli_prints_the_spec_as_json(monkeypatch, capsys):
 
 def test_spec_module_exports_prompt_text():
     assert "snake_case" in spec_module.SPEC_SYSTEM_PROMPT
+
+
+def test_spec_prompt_tells_the_model_to_keep_names_from_the_request():
+    assert "use exactly those names" in spec_module.SPEC_SYSTEM_PROMPT

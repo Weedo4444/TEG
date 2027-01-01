@@ -13,7 +13,8 @@ Course project for "Technologie generatywne" (PJATK). Work in progress.
 |---|---|
 | Tool wrappers: simulate with `iverilog`/`vvp`, synthesize with `yosys` | done, tested |
 | Spec agent (description to structured spec), `python -m hdloop "..." --spec-only` | done, run once on the real model |
-| Coder agent (Verilog + testbench) and Coder <-> Verifier loop in LangGraph, `python -m hdloop "..."` | written, tested with a fake Coder and real iverilog/yosys; not yet run against the real model |
+| Coder agent (Verilog + testbench) and Coder <-> Verifier loop in LangGraph, `python -m hdloop "..."` | done; run on the real model for one request (verified in 1 and 3 rounds); no systematic measurement yet |
+| Evaluation tasks: 12 requests with hand-written reference testbenches and 36 mutants (`evals/tasks`) | done, checked with real iverilog/yosys; the experiments themselves are not run yet |
 | Coder and Verifier agents in a LangGraph loop | planned |
 | RAG over Nexys A7 constraints and HDL examples | planned |
 | Human approval step and programming the board with Vivado | planned |

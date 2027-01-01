@@ -1,0 +1,22 @@
+{
+  "id": "seq101",
+  "description": "Zaprojektuj moduł o nazwie `seq101`: detektor ciągu bitów 101 z nakładaniem się wystąpień. Porty: `clk`, `rst`, `din` (wejścia) oraz `found` (wyjście). `found` jest rejestrem: po zboczu zegara ma wartość 1 wtedy i tylko wtedy, gdy trzy ostatnie próbki `din` (ostatnią jest bieżąca) to kolejno 1, 0, 1. Synchroniczny reset (aktywny stanem wysokim) zeruje `found` oraz historię próbek, tak jakby poprzednie próbki były zerami.",
+  "module_name": "seq101",
+  "mutants": [
+    {
+      "name": "detects_110",
+      "old": "3'b101",
+      "new": "3'b110"
+    },
+    {
+      "name": "history_frozen",
+      "old": "hist  <= {hist[0], din};",
+      "new": "hist  <= hist;"
+    },
+    {
+      "name": "wrong_reset_history",
+      "old": "hist  <= 2'b00;",
+      "new": "hist  <= 2'b11;"
+    }
+  ]
+}

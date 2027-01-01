@@ -1,0 +1,22 @@
+{
+  "id": "updown4",
+  "description": "Zaprojektuj moduł o nazwie `updown4`: 4-bitowy licznik rewersyjny z synchronicznym resetem aktywnym stanem wysokim. Porty: `clk`, `rst`, `up` (wejście: 1 = liczy w górę, 0 = w dół) oraz `count` (wyjście, 4 bity). Licznik zawija się w obu kierunkach (15 do 0 i 0 do 15).",
+  "module_name": "updown4",
+  "mutants": [
+    {
+      "name": "direction_swapped",
+      "old": "else if (up)",
+      "new": "else if (!up)"
+    },
+    {
+      "name": "down_by_two",
+      "old": "count - 4'd1",
+      "new": "count - 4'd2"
+    },
+    {
+      "name": "reset_ignored",
+      "old": "if (rst) ",
+      "new": "if (1'b0) "
+    }
+  ]
+}

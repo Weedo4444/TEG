@@ -1,0 +1,22 @@
+{
+  "id": "prio_enc",
+  "description": "Zaprojektuj moduł o nazwie `prio_enc`: kombinacyjny enkoder priorytetowy 4 na 2, bez zegara. Porty: `req` (wejście, 4 bity), `idx` (wyjście, 2 bity) oraz `valid` (wyjście). `idx` to numer najwyższego ustawionego bitu `req` (bit 3 ma najwyższy priorytet), a `valid` = 1, gdy którykolwiek bit `req` jest ustawiony. Gdy `req` = 0, `idx` = 0.",
+  "module_name": "prio_enc",
+  "mutants": [
+    {
+      "name": "valid_only_if_all_set",
+      "old": "|req",
+      "new": "&req"
+    },
+    {
+      "name": "bit_two_gives_one",
+      "old": "idx = 2'd2",
+      "new": "idx = 2'd1"
+    },
+    {
+      "name": "bit_zero_has_top_priority",
+      "old": "if (req[3])",
+      "new": "if (req[0])"
+    }
+  ]
+}

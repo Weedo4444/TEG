@@ -11,6 +11,7 @@ from hdloop.agents.spec import build_spec_agent, write_spec
 from hdloop.config import load_settings
 from hdloop.graph import run_loop
 from hdloop.llm import build_chat_model
+from hdloop.tools import ToolNotFoundError
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -29,7 +30,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.spec_only:
         return 0
 
-    result = run_loop(spec, build_coder_agent(model), max_rounds=settings.max_rounds)
+    try:
+        result = run_loop(spec, build_coder_agent(model), max_rounds=settings.max_rounds)
+    except ToolNotFoundError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 2
+    print()
+    for attempt in result.attempts:
+        print(f"round {attempt.round}: {attempt.report.summary()}")
     print(f"\n--- design ---\n{result.bundle.design}")
     print(f"\n--- testbench ---\n{result.bundle.testbench}")
     if result.verified:

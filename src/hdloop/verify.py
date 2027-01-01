@@ -34,6 +34,23 @@ class VerificationReport(BaseModel):
             and self.synthesis.synthesized
         )
 
+    def summary(self) -> str:
+        """One short line saying where the attempt stopped."""
+        if self.problems:
+            return f"structural problem: {self.problems[0]}"
+        sim = self.simulation
+        if sim is None:
+            return "not verified"
+        if not sim.compiled:
+            return "does not compile"
+        if sim.timed_out:
+            return "simulation timed out"
+        if not sim.passed:
+            return "testbench failed"
+        if self.synthesis is None or not self.synthesis.synthesized:
+            return "simulation passed, synthesis failed"
+        return "verified"
+
     def feedback(self) -> str:
         """A message for the Coder that explains the first thing that went wrong."""
         if self.problems:

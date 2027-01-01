@@ -66,3 +66,23 @@ hand-written reference testbenches for that reason.
 Worked: TODO
 Did not work: TODO
 Fixed by hand: TODO
+
+### 2027-01-01: Evaluation tasks and CLI
+
+What the agent produced: 12 evaluation tasks in `evals/tasks` (request in Polish, golden design,
+hand-written reference testbench, 3 mutants each), the loader `evaluation/tasks.py`, a per-round
+summary and a readable missing-tool error in the CLI, a Spec prompt rule to keep names given in
+the request, and `tests/test_eval_tasks.py`, `tests/test_cli.py`. The testbenches were written by
+the agent from a small template; the author must read them before presenting them as his own.
+
+How it was checked by the agent: all 12 reference testbenches pass their golden design and reject
+all 36 mutants (each with TEST FAILED, none timing out), on Ubuntu with iverilog 12.0. Lint and
+all 129 tests pass there.
+
+Known weakness: the mutants show that the testbenches detect these bugs, not that they detect
+every bug. The tasks are small (counters, muxes, a detector), so results do not say how the
+pipeline behaves on larger designs.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO

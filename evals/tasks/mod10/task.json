@@ -1,0 +1,22 @@
+{
+  "id": "mod10",
+  "description": "Zaprojektuj moduł o nazwie `mod10`: licznik dziesiętny liczący w górę od 0 do 9 i po 9 wracający do 0, z synchronicznym resetem aktywnym stanem wysokim. Porty: `clk`, `rst`, `count` (wyjście, 4 bity).",
+  "module_name": "mod10",
+  "mutants": [
+    {
+      "name": "counts_to_ten",
+      "old": "4'd9",
+      "new": "4'd10"
+    },
+    {
+      "name": "wraps_at_eight",
+      "old": "4'd9",
+      "new": "4'd8"
+    },
+    {
+      "name": "reset_ignored",
+      "old": "rst || ",
+      "new": ""
+    }
+  ]
+}

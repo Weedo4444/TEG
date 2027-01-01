@@ -119,3 +119,8 @@ def test_feedback_names_the_first_failure():
 
     assert "fix these first" in report.feedback()
     assert not report.verified
+
+
+def test_summary_says_where_the_attempt_stopped():
+    assert "structural" in VerificationReport(problems=["x"]).summary()
+    assert VerificationReport().summary() == "not verified"
