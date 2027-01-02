@@ -86,3 +86,20 @@ pipeline behaves on larger designs.
 Worked: TODO
 Did not work: TODO
 Fixed by hand: TODO
+
+### 2027-01-02: Experiment runner
+
+What the agent produced: `evaluation/experiment.py` (target function, six evaluators, local and
+LangSmith modes, summary), the CLI `python -m hdloop.evaluation`, and `tests/test_experiment.py`.
+The key metric is `false_positive`: the pipeline accepted a design that the hand-written reference
+testbench rejects.
+
+How it was checked by the agent: 135 tests pass on Ubuntu. The experiment was run with a fake Spec
+agent and a fake Coder only; a wrong design with a lenient testbench is correctly flagged as a
+false positive. The LangSmith mode (`--langsmith`) could not be run by the agent (no network to
+LangSmith), so it is untested. Local mode does not use `langsmith.evaluate`, because that call sent
+traces even with upload disabled.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO

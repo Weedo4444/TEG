@@ -33,6 +33,9 @@ src/hdloop/          package (src layout)
   graph.py           LangGraph loop code -> verify -> code, stops when verified or at max_rounds
   evaluation/tasks.py  Loader for the evaluation tasks in evals/tasks (request, golden design,
                      reference testbench, mutants)
+  evaluation/experiment.py  Runs the pipeline on every task and grades it with the reference
+                     testbench; locally or as a LangSmith experiment
+  evaluation/__main__.py    CLI: python -m hdloop.evaluation
   tools/hdl.py       wrappers around iverilog, vvp and yosys
 tests/               pytest; tests/data holds small Verilog fixtures
 docs/                architecture notes
