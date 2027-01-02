@@ -87,3 +87,15 @@ def test_cli_writes_the_files_when_asked(
 
     assert (tmp_path / "out" / "design.v").read_text(encoding="utf-8") == good_bundle.design
     assert (tmp_path / "out" / "tb.v").read_text(encoding="utf-8") == good_bundle.testbench
+
+
+def test_cli_writes_files_with_unix_line_endings(
+    fake_pipeline, monkeypatch, tmp_path, counter_spec, good_bundle
+):
+    bundle = good_bundle.model_copy(update={"design": "module counter;\nendmodule\n"})
+    result = make_result(counter_spec, bundle, VERIFIED)
+    monkeypatch.setattr(cli, "run_loop", lambda *args, **kwargs: result)
+
+    cli.main(["licznik", "--out", str(tmp_path)])
+
+    assert b"\r" not in (tmp_path / "design.v").read_bytes()

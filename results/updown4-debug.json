@@ -1,0 +1,32 @@
+{
+  "summary": {
+    "tasks": 1.0,
+    "passes_reference_tb": 1.0,
+    "own_testbench_passed": 1.0,
+    "false_positive": 0.0,
+    "false_alarm": 0.0,
+    "synthesizes": 1.0,
+    "mean_rounds": 1.0
+  },
+  "rows": [
+    {
+      "task_id": "updown4",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    }
+  ]
+}

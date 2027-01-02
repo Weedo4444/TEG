@@ -41,6 +41,7 @@ def _run(command: list[str], cwd: Path, timeout_s: float) -> subprocess.Complete
     return subprocess.run(  # noqa: S603 - command is a list, never a shell string
         command,
         cwd=cwd,
+        stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,
         encoding="utf-8",

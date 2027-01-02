@@ -54,8 +54,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.out:
         args.out.mkdir(parents=True, exist_ok=True)
-        (args.out / "design.v").write_text(result.bundle.design, encoding="utf-8")
-        (args.out / "tb.v").write_text(result.bundle.testbench, encoding="utf-8")
+        (args.out / "design.v").write_text(result.bundle.design, encoding="utf-8", newline="\n")
+        (args.out / "tb.v").write_text(result.bundle.testbench, encoding="utf-8", newline="\n")
     return 0 if result.verified else 1
 
 

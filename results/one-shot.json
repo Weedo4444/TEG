@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "tasks": 12.0,
+    "passes_reference_tb": 1.0,
+    "own_testbench_passed": 0.6666666666666666,
+    "false_positive": 0.0,
+    "synthesizes": 1.0,
+    "mean_rounds": 1.0
+  },
+  "rows": [
+    {
+      "task_id": "alu8",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ]
+    },
+    {
+      "task_id": "counter4",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "gray4",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "mod10",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "mux4x8",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "prio_enc",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "pwm4",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ]
+    },
+    {
+      "task_id": "rise_detect",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "seq101",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "shift8",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ]
+    },
+    {
+      "task_id": "tick4",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ]
+    },
+    {
+      "task_id": "updown4",
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ]
+    }
+  ]
+}
