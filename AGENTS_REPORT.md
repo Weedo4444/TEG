@@ -103,3 +103,21 @@ traces even with upload disabled.
 Worked: TODO
 Did not work: TODO
 Fixed by hand: TODO
+
+### 2027-01-02: Coder prompt v2 and first repeated measurements
+
+Measured (3 runs per task, 12 tasks, model gpt-5.4-mini, prompt v1): one round gave 92% correct
+designs by the reference testbench, the loop (up to 4 rounds) 100%; the Coder's own testbench
+accepted 56% and 89%, and the loop used 1.75 rounds on average. No false positives in either run.
+With 36 runs per setting the difference in correctness (3 failures against 0) is not statistically
+significant (Fisher exact test, one-sided p = 0.12).
+
+What the agent produced after that: prompt v2 (`agents/coder.py`), which adds a model-based
+testbench pattern, and the switch `--coder-prompt v1|v2`. The pattern's example module is not one
+of the evaluation tasks; its example testbench was run with iverilog and passes a correct module and
+rejects two wrong ones. The hypothesis is that v2 lowers the share of correct designs rejected by
+the Coder's own testbench. It has not been measured yet.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO

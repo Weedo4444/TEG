@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from langchain_core.language_models import BaseChatModel
     from langchain_core.runnables import Runnable
 
-CODER_SYSTEM_PROMPT = """\
+CODER_SYSTEM_PROMPT_V1 = """\
 You are a digital design engineer writing Verilog for a Xilinx Artix-7 FPGA. Given a \
 specification of ONE module, write the design and a self-checking testbench.
 
@@ -45,17 +45,83 @@ Decide from the specification whether the design or the testbench is wrong. Neve
 or remove a check just to make a wrong design pass.
 """
 
-CODER_PROMPT = ChatPromptTemplate.from_messages(
-    [
-        ("system", CODER_SYSTEM_PROMPT),
-        ("human", "Specification (JSON):\n{spec}\n\n{revision}"),
-    ]
-)
+# v2 adds a testbench pattern. The Coder's own testbenches were the weak point of v1: they often
+# rejected a correct design because of an off-by-one in the expected timing. The pattern replaces
+# that reasoning with a behavioural model that is advanced on the same clock edge as the design.
+# The example module is not one of the evaluation tasks.
+TESTBENCH_PATTERN = """
+Testbench pattern for clocked modules (follow its structure; the module here is only an example):
+- Keep a behavioural model of the module in the testbench. It is updated with non-blocking \
+assignments on every rising clock edge, from the same inputs as the design.
+- Change the inputs on the falling edge, so that they are stable at the rising edge. Use random \
+inputs, and assert reset at random moments too, not only at the start.
+- Compare the design output with the model just before each rising edge (before the model is \
+updated). Do not write expected values by hand for a fixed sequence.
+- For purely combinational modules: apply inputs, wait 1 time unit, compare with an expression.
+
+module tb;
+  reg clk = 0, rst = 1, en = 0;
+  wire q;
+  reg model_q;
+  reg started = 0;
+  integer cycle = 0;
+  toggle_en dut(.clk(clk), .rst(rst), .en(en), .q(q));
+  always #5 clk = ~clk;
+  always @(posedge clk) begin
+    if (started && q !== model_q) begin
+      $display("TEST FAILED: cycle %0d, q=%b, expected %b", cycle, q, model_q);
+      $finish;
+    end
+    started <= 1;
+    model_q <= rst ? 1'b0 : (en ? ~model_q : model_q);
+  end
+  always @(negedge clk) begin
+    cycle = cycle + 1;
+    rst = (cycle < 3) || ($urandom % 20 == 0);
+    en = $urandom;
+  end
+  initial begin
+    repeat (2000) @(negedge clk);
+    $display("TEST PASSED");
+    $finish;
+  end
+  initial begin
+    #100000;
+    $display("TEST FAILED: watchdog timeout");
+    $finish;
+  end
+endmodule
+"""
+
+CODER_SYSTEM_PROMPT_V2 = CODER_SYSTEM_PROMPT_V1 + TESTBENCH_PATTERN
+
+PROMPT_VERSIONS = {"v1": CODER_SYSTEM_PROMPT_V1, "v2": CODER_SYSTEM_PROMPT_V2}
+DEFAULT_PROMPT_VERSION = "v2"
 
 
-def build_coder_agent(model: BaseChatModel) -> Runnable[dict[str, str], CodeBundle]:
+def make_prompt(version: str = DEFAULT_PROMPT_VERSION) -> ChatPromptTemplate:
+    """The Coder prompt in the given version. Raises ValueError for an unknown version."""
+    if version not in PROMPT_VERSIONS:
+        raise ValueError(
+            f"unknown prompt version {version!r}; choose from {sorted(PROMPT_VERSIONS)}"
+        )
+    return ChatPromptTemplate.from_messages(
+        [
+            ("system", PROMPT_VERSIONS[version]),
+            ("human", "Specification (JSON):\n{spec}\n\n{revision}"),
+        ]
+    )
+
+
+CODER_SYSTEM_PROMPT = PROMPT_VERSIONS[DEFAULT_PROMPT_VERSION]
+CODER_PROMPT = make_prompt()
+
+
+def build_coder_agent(
+    model: BaseChatModel, version: str = DEFAULT_PROMPT_VERSION
+) -> Runnable[dict[str, str], CodeBundle]:
     """Chain the prompt with a model that answers in the `CodeBundle` schema."""
-    return CODER_PROMPT | model.with_structured_output(CodeBundle)
+    return make_prompt(version) | model.with_structured_output(CodeBundle)
 
 
 def format_revision(previous: CodeBundle | None, feedback: str) -> str:

@@ -24,7 +24,7 @@ VERIFIED = VerificationReport(
 def fake_pipeline(monkeypatch, counter_spec):
     monkeypatch.setattr(cli, "build_chat_model", lambda settings: object())
     monkeypatch.setattr(cli, "build_spec_agent", lambda m: RunnableLambda(lambda _: counter_spec))
-    monkeypatch.setattr(cli, "build_coder_agent", lambda m: object())
+    monkeypatch.setattr(cli, "build_coder_agent", lambda m, version: object())
 
 
 def make_result(spec, bundle, *reports):
