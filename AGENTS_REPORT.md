@@ -115,8 +115,9 @@ significant (Fisher exact test, one-sided p = 0.12).
 What the agent produced after that: prompt v2 (`agents/coder.py`), which adds a model-based
 testbench pattern, and the switch `--coder-prompt v1|v2`. The pattern's example module is not one
 of the evaluation tasks; its example testbench was run with iverilog and passes a correct module and
-rejects two wrong ones. The hypothesis is that v2 lowers the share of correct designs rejected by
-the Coder's own testbench. It has not been measured yet.
+rejects two wrong ones. The hypothesis was that v2 lowers the share of correct designs rejected by
+the Coder's own testbench. It was measured (3 runs per task): it did not (false alarm 0.36 against 0.36 in one round,
+0.17 against 0.11 in the loop), so v1 stays the default. See `docs/evaluation.md`.
 
 Worked: TODO
 Did not work: TODO

@@ -45,7 +45,9 @@ Decide from the specification whether the design or the testbench is wrong. Neve
 or remove a check just to make a wrong design pass.
 """
 
-# v2 adds a testbench pattern. The Coder's own testbenches were the weak point of v1: they often
+# v2 adds a testbench pattern. It did not help in the measurements (docs/evaluation.md), so v1 is
+# the default and v2 is kept to make the comparison reproducible.
+# The Coder's own testbenches were the weak point of v1: they often
 # rejected a correct design because of an off-by-one in the expected timing. The pattern replaces
 # that reasoning with a behavioural model that is advanced on the same clock edge as the design.
 # The example module is not one of the evaluation tasks.
@@ -96,7 +98,7 @@ endmodule
 CODER_SYSTEM_PROMPT_V2 = CODER_SYSTEM_PROMPT_V1 + TESTBENCH_PATTERN
 
 PROMPT_VERSIONS = {"v1": CODER_SYSTEM_PROMPT_V1, "v2": CODER_SYSTEM_PROMPT_V2}
-DEFAULT_PROMPT_VERSION = "v2"
+DEFAULT_PROMPT_VERSION = "v1"
 
 
 def make_prompt(version: str = DEFAULT_PROMPT_VERSION) -> ChatPromptTemplate:
