@@ -1,0 +1,22 @@
+{
+  "id": "gray4",
+  "description": "Zaprojektuj moduł o nazwie `gray4`: licznik w kodzie Graya. Porty: `clk`, `rst` (wejścia) oraz `gray` (wyjście, 4 bity). Wewnętrzny 4-bitowy licznik binarny rośnie w każdym takcie (synchroniczny reset aktywny stanem wysokim zeruje go), a `gray` to jego wartość w kodzie Graya, czyli bin XOR (bin przesunięte w prawo o 1).",
+  "module_name": "gray4",
+  "mutants": [
+    {
+      "name": "shift_by_two",
+      "old": "bin >> 1",
+      "new": "bin >> 2"
+    },
+    {
+      "name": "plain_binary",
+      "old": "gray = bin ^ (bin >> 1)",
+      "new": "gray = bin"
+    },
+    {
+      "name": "counts_by_three",
+      "old": "bin + 4'd1",
+      "new": "bin + 4'd3"
+    }
+  ]
+}

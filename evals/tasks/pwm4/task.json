@@ -1,0 +1,22 @@
+{
+  "id": "pwm4",
+  "description": "Zaprojektuj moduł o nazwie `pwm4`: prosty generator PWM. Porty: `clk`, `rst` (wejścia), `duty` (wejście, 4 bity) oraz `pwm_out` (wyjście). Wolnobieżny 4-bitowy licznik rośnie w każdym takcie (synchroniczny reset aktywny stanem wysokim zeruje go), a `pwm_out` jest kombinacyjnie równy 1, gdy licznik jest mniejszy niż `duty`.",
+  "module_name": "pwm4",
+  "mutants": [
+    {
+      "name": "less_or_equal",
+      "old": "cnt < duty",
+      "new": "cnt <= duty"
+    },
+    {
+      "name": "counts_by_two",
+      "old": "cnt + 4'd1",
+      "new": "cnt + 4'd2"
+    },
+    {
+      "name": "greater_than",
+      "old": "cnt < duty",
+      "new": "cnt > duty"
+    }
+  ]
+}

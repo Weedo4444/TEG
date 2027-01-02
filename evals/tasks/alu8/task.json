@@ -1,0 +1,22 @@
+{
+  "id": "alu8",
+  "description": "Zaprojektuj moduł o nazwie `alu8`: kombinacyjną jednostkę arytmetyczno-logiczną, bez zegara. Porty: `a`, `b` (wejścia, 8 bitów), `op` (wejście, 2 bity) oraz `y` (wyjście, 8 bitów). Dla `op` = 0 wynik to a + b, dla 1 to a - b, dla 2 to a AND b, dla 3 to a OR b. Wynik jest obcinany do 8 bitów.",
+  "module_name": "alu8",
+  "mutants": [
+    {
+      "name": "reversed_subtraction",
+      "old": "a - b",
+      "new": "b - a"
+    },
+    {
+      "name": "xor_instead_of_and",
+      "old": "a & b",
+      "new": "a ^ b"
+    },
+    {
+      "name": "xor_instead_of_or",
+      "old": "a | b",
+      "new": "a ^ b"
+    }
+  ]
+}

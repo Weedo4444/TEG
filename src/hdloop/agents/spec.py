@@ -20,7 +20,8 @@ Rules:
 - The request may be in Polish or English. Write every field of the specification in English.
 - Use one clock named clk (rising edge) and, if the design needs a reset, a synchronous \
 active-high reset named rst. Use other conventions only if the request says so.
-- Module and port names are lowercase snake_case ASCII identifiers.
+- Module and port names are lowercase snake_case ASCII identifiers. If the request names the \
+module or its ports, use exactly those names, widths and directions.
 - Do not add features that were not asked for. If the request is ambiguous, choose the \
 simplest reading and state that assumption in `behavior`.
 - `behavior` must be precise enough to write the module from it without guessing: what \

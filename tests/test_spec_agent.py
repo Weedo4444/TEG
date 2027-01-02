@@ -102,10 +102,14 @@ def test_cli_prints_the_spec_as_json(monkeypatch, capsys):
         cli, "build_spec_agent", lambda model: RunnableLambda(lambda _: make_spec())
     )
 
-    assert cli.main(["licznik 4-bitowy"]) == 0
+    assert cli.main(["licznik 4-bitowy", "--spec-only"]) == 0
 
     assert '"module_name": "counter"' in capsys.readouterr().out
 
 
 def test_spec_module_exports_prompt_text():
     assert "snake_case" in spec_module.SPEC_SYSTEM_PROMPT
+
+
+def test_spec_prompt_tells_the_model_to_keep_names_from_the_request():
+    assert "use exactly those names" in spec_module.SPEC_SYSTEM_PROMPT

@@ -1,0 +1,22 @@
+{
+  "id": "counter4",
+  "description": "Zaprojektuj moduł o nazwie `counter4`: 4-bitowy licznik w górę z synchronicznym resetem aktywnym stanem wysokim. Porty: `clk` (wejście), `rst` (wejście), `count` (wyjście, 4 bity). Po osiągnięciu 15 licznik wraca do 0.",
+  "module_name": "counter4",
+  "mutants": [
+    {
+      "name": "step_by_two",
+      "old": "count + 4'd1",
+      "new": "count + 4'd2"
+    },
+    {
+      "name": "async_reset",
+      "old": "always @(posedge clk)",
+      "new": "always @(posedge clk or posedge rst)"
+    },
+    {
+      "name": "reset_ignored",
+      "old": "if (rst)",
+      "new": "if (1'b0)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "rise_detect",
+  "description": "Zaprojektuj moduł o nazwie `rise_detect`: detektor zbocza narastającego sygnału. Porty: `clk`, `rst`, `sig` (wejścia) oraz `pulse` (wyjście). `pulse` jest rejestrem: po zboczu zegara ma wartość 1 wtedy i tylko wtedy, gdy przy tym zboczu `sig` było 1, a przy poprzednim zboczu było 0. Synchroniczny reset (aktywny stanem wysokim) zeruje `pulse` oraz zapamiętaną poprzednią wartość `sig`.",
+  "module_name": "rise_detect",
+  "mutants": [
+    {
+      "name": "falling_edge",
+      "old": "sig & ~prev",
+      "new": "~sig & prev"
+    },
+    {
+      "name": "level_not_edge",
+      "old": "sig & ~prev",
+      "new": "sig"
+    },
+    {
+      "name": "wrong_reset_of_history",
+      "old": "prev  <= 1'b0;",
+      "new": "prev  <= 1'b1;"
+    }
+  ]
+}

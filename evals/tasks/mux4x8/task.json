@@ -1,0 +1,22 @@
+{
+  "id": "mux4x8",
+  "description": "Zaprojektuj moduł o nazwie `mux4x8`: kombinacyjny multiplekser 4 do 1 dla słów 8-bitowych, bez zegara. Porty: `a`, `b`, `c`, `d` (wejścia, 8 bitów), `sel` (wejście, 2 bity) oraz `y` (wyjście, 8 bitów). Dla `sel` = 0 wyjście to `a`, dla 1 to `b`, dla 2 to `c`, dla 3 to `d`.",
+  "module_name": "mux4x8",
+  "mutants": [
+    {
+      "name": "input_one_is_c",
+      "old": "2'd1:    y = b;",
+      "new": "2'd1:    y = c;"
+    },
+    {
+      "name": "default_is_a",
+      "old": "default: y = d;",
+      "new": "default: y = a;"
+    },
+    {
+      "name": "input_two_is_d",
+      "old": "2'd2:    y = c;",
+      "new": "2'd2:    y = d;"
+    }
+  ]
+}

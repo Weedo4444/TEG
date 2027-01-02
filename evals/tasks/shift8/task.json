@@ -1,0 +1,22 @@
+{
+  "id": "shift8",
+  "description": "Zaprojektuj moduł o nazwie `shift8`: 8-bitowy rejestr przesuwny w lewo z synchronicznym resetem aktywnym stanem wysokim (zeruje rejestr). Porty: `clk`, `rst`, `en`, `din` (wejścia 1-bitowe) oraz `q` (wyjście, 8 bitów). Gdy `en` = 1, przy każdym zboczu zegara rejestr przesuwa się w lewo, a `din` trafia na najmłodszy bit `q[0]`. Gdy `en` = 0, rejestr zachowuje wartość.",
+  "module_name": "shift8",
+  "mutants": [
+    {
+      "name": "shifts_right",
+      "old": "{q[6:0], din}",
+      "new": "{din, q[7:1]}"
+    },
+    {
+      "name": "enable_ignored",
+      "old": "else if (en)",
+      "new": "else"
+    },
+    {
+      "name": "wrong_reset_value",
+      "old": "8'd0",
+      "new": "8'hFF"
+    }
+  ]
+}

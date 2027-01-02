@@ -47,3 +47,59 @@ the real structured-output mode are unverified.
 Worked: TODO
 Did not work: TODO
 Fixed by hand: TODO
+
+### 2027-01-01: Coder agent and Coder <-> Verifier loop
+
+What the agent produced: `CodeBundle` (`schemas.py`), the Coder agent (`agents/coder.py`), the
+verifier (`verify.py`: structural checks, iverilog simulation, yosys synthesis, feedback text),
+the LangGraph loop with `max_rounds` (`graph.py`), a CLI that runs the whole pipeline, and tests
+(`test_coder_agent.py`, `test_graph.py`, `test_loop_integration.py`).
+
+How it was checked by the agent: lint and all 61 tests pass on Ubuntu (fake Coder, real
+iverilog and yosys). The Coder prompt has NOT been run against a real model, so how often the
+loop converges is unknown until the evaluation.
+
+Known weakness: the Coder writes both the design and its testbench, so a passing run proves the
+design agrees with its own testbench, not with the specification. The evaluation uses
+hand-written reference testbenches for that reason.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO
+
+### 2027-01-01: Evaluation tasks and CLI
+
+What the agent produced: 12 evaluation tasks in `evals/tasks` (request in Polish, golden design,
+hand-written reference testbench, 3 mutants each), the loader `evaluation/tasks.py`, a per-round
+summary and a readable missing-tool error in the CLI, a Spec prompt rule to keep names given in
+the request, and `tests/test_eval_tasks.py`, `tests/test_cli.py`. The testbenches were written by
+the agent from a small template; the author must read them before presenting them as his own.
+
+How it was checked by the agent: all 12 reference testbenches pass their golden design and reject
+all 36 mutants (each with TEST FAILED, none timing out), on Ubuntu with iverilog 12.0. Lint and
+all 129 tests pass there.
+
+Known weakness: the mutants show that the testbenches detect these bugs, not that they detect
+every bug. The tasks are small (counters, muxes, a detector), so results do not say how the
+pipeline behaves on larger designs.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO
+
+### 2027-01-02: Experiment runner
+
+What the agent produced: `evaluation/experiment.py` (target function, six evaluators, local and
+LangSmith modes, summary), the CLI `python -m hdloop.evaluation`, and `tests/test_experiment.py`.
+The key metric is `false_positive`: the pipeline accepted a design that the hand-written reference
+testbench rejects.
+
+How it was checked by the agent: 135 tests pass on Ubuntu. The experiment was run with a fake Spec
+agent and a fake Coder only; a wrong design with a lenient testbench is correctly flagged as a
+false positive. The LangSmith mode (`--langsmith`) could not be run by the agent (no network to
+LangSmith), so it is untested. Local mode does not use `langsmith.evaluate`, because that call sent
+traces even with upload disabled.
+
+Worked: TODO
+Did not work: TODO
+Fixed by hand: TODO
