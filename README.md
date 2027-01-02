@@ -15,7 +15,8 @@ Course project for "Technologie generatywne" (PJATK). Work in progress.
 | Spec agent (description to structured spec), `python -m hdloop "..." --spec-only` | done, run once on the real model |
 | Coder agent (Verilog + testbench) and Coder <-> Verifier loop in LangGraph, `python -m hdloop "..."` | done; run on the real model for one request (verified in 1 and 3 rounds); no systematic measurement yet |
 | Evaluation tasks: 12 requests with hand-written reference testbenches and 36 mutants (`evals/tasks`) | done, checked with real iverilog/yosys; the experiments themselves are not run yet |
-| Experiment runner, `python -m hdloop.evaluation --prefix NAME --rounds N [--langsmith]` | done, checked locally with fake agents; not yet run on the real model |
+| Experiment runner, `python -m hdloop.evaluation --prefix NAME --rounds N [--langsmith]` | done; run on the real model |
+| First measurements (12 tasks, 3 runs each, 4 settings), `docs/evaluation.md` | done: loop 100% correct vs 92% in one round (not significant); prompt v2 did not help |
 | Coder and Verifier agents in a LangGraph loop | planned |
 | RAG over Nexys A7 constraints and HDL examples | planned |
 | Human approval step and programming the board with Vivado | planned |
