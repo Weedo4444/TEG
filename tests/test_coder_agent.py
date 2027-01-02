@@ -124,3 +124,36 @@ def test_feedback_names_the_first_failure():
 def test_summary_says_where_the_attempt_stopped():
     assert "structural" in VerificationReport(problems=["x"]).summary()
     assert VerificationReport().summary() == "not verified"
+
+
+def test_prompt_v2_extends_v1_with_a_testbench_pattern():
+    from hdloop.agents.coder import CODER_SYSTEM_PROMPT_V1, CODER_SYSTEM_PROMPT_V2
+
+    assert CODER_SYSTEM_PROMPT_V2.startswith(CODER_SYSTEM_PROMPT_V1)
+    assert "behavioural model" in CODER_SYSTEM_PROMPT_V2
+    assert "negedge" in CODER_SYSTEM_PROMPT_V2
+    assert "behavioural model" not in CODER_SYSTEM_PROMPT_V1
+
+
+def test_prompt_has_no_braces_that_the_template_would_read_as_variables():
+    from hdloop.agents.coder import PROMPT_VERSIONS, make_prompt
+
+    for version in PROMPT_VERSIONS:
+        system, human = make_prompt(version).invoke({"spec": "S", "revision": "R"}).to_messages()
+        assert system.content == PROMPT_VERSIONS[version]
+        assert "S" in human.content
+
+
+def test_unknown_prompt_version_is_rejected():
+    from hdloop.agents.coder import make_prompt
+
+    with pytest.raises(ValueError, match="v9"):
+        make_prompt("v9")
+
+
+def test_the_example_module_is_not_an_evaluation_task():
+    from hdloop.agents.coder import CODER_SYSTEM_PROMPT_V2
+    from hdloop.evaluation import load_tasks
+
+    assert "toggle_en" in CODER_SYSTEM_PROMPT_V2
+    assert all(task.module_name != "toggle_en" for task in load_tasks())

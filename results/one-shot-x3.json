@@ -1,0 +1,733 @@
+{
+  "summary": {
+    "tasks": 36.0,
+    "passes_reference_tb": 0.9166666666666666,
+    "own_testbench_passed": 0.5555555555555556,
+    "false_positive": 0.0,
+    "false_alarm": 0.3611111111111111,
+    "synthesizes": 0.9444444444444444,
+    "mean_rounds": 1.0
+  },
+  "rows": [
+    {
+      "task_id": "alu8",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED watchdog timeout\ntb.v:25: $finish called at 1000 (1s)"
+      ]
+    },
+    {
+      "task_id": "alu8",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "alu8",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED: watchdog timeout\ntb.v:26: $finish called at 1000 (1s)"
+      ]
+    },
+    {
+      "task_id": "counter4",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED expected 0 seen x\ntb.v:36: $finish called at 6 (1s)"
+      ]
+    },
+    {
+      "task_id": "counter4",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "does not compile"
+      ],
+      "round_feedback": [
+        "The design and testbench do not compile (iverilog):\ntb.v:29: error: 'count' is not a valid l-value for a procedural assignment.\ntb.v:4:      : 'count' is declared here as a wire.\ntb.v:43: error: 'count' is not a valid l-value for a procedural assignment.\ntb.v:4:      : 'count' is declared here as a wire.\n2 error(s) during elaboration.\n"
+      ]
+    },
+    {
+      "task_id": "counter4",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "gray4",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED expected gray=0000 saw=xxxx\ntb.v:29: $finish called at 1 (1s)"
+      ]
+    },
+    {
+      "task_id": "gray4",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "gray4",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "mod10",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "mod10",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "mod10",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "mux4x8",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 0.0,
+        "compiles_with_reference_tb": 0.0,
+        "synthesizes": 0.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "does not compile"
+      ],
+      "round_feedback": [
+        "The design and testbench do not compile (iverilog):\ndesign.v:2: syntax error\nI give up.\n"
+      ]
+    },
+    {
+      "task_id": "mux4x8",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED watchdog timeout\ntb.v:23: $finish called at 1000 (1s)"
+      ]
+    },
+    {
+      "task_id": "mux4x8",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "prio_enc",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "does not compile"
+      ],
+      "round_feedback": [
+        "The design and testbench do not compile (iverilog):\ntb.v:20: error: Unable to bind wire/reg/memory `clk' in `tb.check'\ntb.v:29:      : A symbol with that name was declared here. Check for declaration after use.\ntb.v:20: error: Failed to evaluate event expression 'posedge clk'.\n2 error(s) during elaboration.\n"
+      ]
+    },
+    {
+      "task_id": "prio_enc",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "does not compile"
+      ],
+      "round_feedback": [
+        "The design and testbench do not compile (iverilog):\ntb.v:20: error: Unable to bind wire/reg/memory `clk' in `tb.check'\ntb.v:29:      : A symbol with that name was declared here. Check for declaration after use.\ntb.v:20: error: Failed to evaluate event expression 'posedge clk'.\n2 error(s) during elaboration.\n"
+      ]
+    },
+    {
+      "task_id": "prio_enc",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 0.0,
+        "compiles_with_reference_tb": 0.0,
+        "synthesizes": 0.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "does not compile"
+      ],
+      "round_feedback": [
+        "The design and testbench do not compile (iverilog):\ndesign.v:2: syntax error\nI give up.\n"
+      ]
+    },
+    {
+      "task_id": "pwm4",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED: counter 3 duty=4 expected pwm_out=1 saw pwm_out=0\ntb.v:21: $finish called at 18 (1s)"
+      ]
+    },
+    {
+      "task_id": "pwm4",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED: watchdog timeout\ntb.v:44: $finish called at 500 (1s)"
+      ]
+    },
+    {
+      "task_id": "pwm4",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED: initial expected pwm_out=0 saw x\ntb.v:35: $finish called at 0 (1s)"
+      ]
+    },
+    {
+      "task_id": "rise_detect",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "rise_detect",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "rise_detect",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED expected pulse=0 saw pulse=x at time 1\ntb.v:20: $finish called at 1 (1s)"
+      ]
+    },
+    {
+      "task_id": "seq101",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "seq101",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 0.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED: cycle 3 detects 101 expected found=1 got 0\ntb.v:28: $finish called at 36 (1s)"
+      ]
+    },
+    {
+      "task_id": "seq101",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "shift8",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "shift8",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "shift8",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "tick4",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "tick4",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "tick4",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 0.0,
+        "false_positive": 0.0,
+        "false_alarm": 1.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "testbench failed"
+      ],
+      "round_feedback": [
+        "The simulation ran but the testbench did not pass. Decide from the specification whether the design or the testbench is wrong.\nSimulation output:\nTEST FAILED: ng four-cycle sequence low phase expected tick=0 saw tick=1\ntb.v:26: $finish called at 76 (1s)"
+      ]
+    },
+    {
+      "task_id": "updown4",
+      "repetition": 0,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "updown4",
+      "repetition": 1,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    },
+    {
+      "task_id": "updown4",
+      "repetition": 2,
+      "scores": {
+        "passes_reference_tb": 1.0,
+        "compiles_with_reference_tb": 1.0,
+        "synthesizes": 1.0,
+        "own_testbench_passed": 1.0,
+        "false_positive": 0.0,
+        "false_alarm": 0.0,
+        "rounds_used": 1.0
+      },
+      "error": "",
+      "round_summaries": [
+        "verified"
+      ],
+      "round_feedback": [
+        "Verified."
+      ]
+    }
+  ]
+}

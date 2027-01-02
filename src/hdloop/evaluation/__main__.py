@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from hdloop.agents.coder import build_coder_agent
+from hdloop.agents.coder import DEFAULT_PROMPT_VERSION, PROMPT_VERSIONS, build_coder_agent
 from hdloop.agents.spec import build_spec_agent
 from hdloop.config import load_settings
 from hdloop.evaluation.experiment import run_experiment, summarize
@@ -22,6 +22,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tasks", nargs="*", help="task ids to run (default: all)")
     parser.add_argument("--langsmith", action="store_true", help="upload runs and scores")
     parser.add_argument("--concurrency", type=int, default=1, help="tasks run in parallel")
+    parser.add_argument(
+        "--coder-prompt", choices=sorted(PROMPT_VERSIONS), default=DEFAULT_PROMPT_VERSION
+    )
     parser.add_argument("--repeat", type=int, default=1, help="runs per task; the model is random")
     parser.add_argument("--out", type=Path, help="write the rows and the summary as JSON")
     args = parser.parse_args(argv)
@@ -37,13 +40,13 @@ def main(argv: list[str] | None = None) -> int:
     rows = run_experiment(
         tasks,
         build_spec_agent(model),
-        build_coder_agent(model),
+        build_coder_agent(model, args.coder_prompt),
         max_rounds=rounds,
         prefix=args.prefix,
         langsmith=args.langsmith,
         concurrency=args.concurrency,
         repetitions=args.repeat,
-        metadata={"model": settings.model},
+        metadata={"model": settings.model, "coder_prompt": args.coder_prompt},
     )
 
     print(f"\n{'task':<12} {'runs':>4} {'rounds':>7} {'own tb':>7} {'reference':>10} {'synth':>6}")
@@ -62,7 +65,14 @@ def main(argv: list[str] | None = None) -> int:
     summary = summarize(rows)
     print("\n" + "  ".join(f"{key}={value:.2f}" for key, value in summary.items()))
     if args.out:
-        payload = {"summary": summary, "rows": [row.model_dump() for row in rows]}
+        meta = {
+            "model": settings.model,
+            "coder_prompt": args.coder_prompt,
+            "max_rounds": rounds,
+            "repeat": args.repeat,
+            "prefix": args.prefix,
+        }
+        payload = {"meta": meta, "summary": summary, "rows": [row.model_dump() for row in rows]}
         text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
         args.out.write_text(text, encoding="utf-8", newline="\n")
     return 0
