@@ -10,6 +10,7 @@ The same code runs locally (no network) or as a LangSmith experiment with traces
 from __future__ import annotations
 
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from typing import TYPE_CHECKING, Any
 
 from langsmith import Client, evaluate
@@ -71,6 +72,7 @@ def build_target(
             "rounds": result.rounds,
             "own_testbench_verified": result.verified,
             "round_summaries": [attempt.report.summary() for attempt in result.attempts],
+            "round_feedback": [attempt.report.feedback()[:1500] for attempt in result.attempts],
         }
 
     return target
@@ -120,6 +122,17 @@ def false_positive(outputs: dict, reference_outputs: dict) -> dict:
     return _score("false_positive", passes_reference_tb(outputs, reference_outputs)["score"] == 0)
 
 
+def false_alarm(outputs: dict, reference_outputs: dict) -> dict:
+    """1 if the pipeline rejected a design that the reference testbench accepts.
+
+    This is the opposite error to a false positive: the design is right and the Coder's own
+    testbench is wrong, so the loop spends rounds (or gives up) on a good design.
+    """
+    if not outputs.get("design") or outputs.get("own_testbench_verified", False):
+        return _score("false_alarm", False)
+    return _score("false_alarm", passes_reference_tb(outputs, reference_outputs)["score"] == 1)
+
+
 def rounds_used(outputs: dict, reference_outputs: dict | None = None) -> dict:
     return _score("rounds_used", outputs.get("rounds", 0))
 
@@ -130,6 +143,7 @@ EVALUATORS = [
     synthesizes,
     own_testbench_passed,
     false_positive,
+    false_alarm,
     rounds_used,
 ]
 
@@ -138,9 +152,11 @@ class TaskRow(BaseModel):
     """Scores of one task, for the table and the JSON file."""
 
     task_id: str
+    repetition: int = 0
     scores: dict[str, float]
     error: str = ""
     round_summaries: list[str] = []
+    round_feedback: list[str] = []
 
 
 def run_experiment(
@@ -153,6 +169,7 @@ def run_experiment(
     langsmith: bool = False,
     dataset_name: str = DEFAULT_DATASET,
     concurrency: int = 1,
+    repetitions: int = 1,
     verifier: Verifier = verify_bundle,
     metadata: dict[str, Any] | None = None,
 ) -> list[TaskRow]:
@@ -160,9 +177,16 @@ def run_experiment(
     target = build_target(spec_agent, coder, max_rounds=max_rounds, verifier=verifier)
     if langsmith:
         return _run_on_langsmith(
-            tasks, target, max_rounds, prefix, dataset_name, concurrency, metadata
+            tasks, target, max_rounds, prefix, dataset_name, concurrency, repetitions, metadata
         )
-    return [_run_locally(task, target) for task in tasks]
+    jobs = [task for task in tasks for _ in range(repetitions)]
+    with ThreadPoolExecutor(max_workers=concurrency) as pool:
+        rows = list(pool.map(lambda task: _run_locally(task, target), jobs))
+    seen: dict[str, int] = {}
+    for row in rows:
+        row.repetition = seen.get(row.task_id, 0)
+        seen[row.task_id] = row.repetition + 1
+    return rows
 
 
 def _run_locally(task: EvalTask, target: Callable[[dict[str, Any]], dict[str, Any]]) -> TaskRow:
@@ -178,6 +202,7 @@ def _run_locally(task: EvalTask, target: Callable[[dict[str, Any]], dict[str, An
         scores=scores,
         error=outputs.get("error", ""),
         round_summaries=outputs.get("round_summaries", []),
+        round_feedback=outputs.get("round_feedback", []),
     )
 
 
@@ -188,6 +213,7 @@ def _run_on_langsmith(
     prefix: str,
     dataset_name: str,
     concurrency: int,
+    repetitions: int,
     metadata: dict[str, Any] | None,
 ) -> list[TaskRow]:
     """Run as a LangSmith experiment: traces, per-task scores and a comparable experiment."""
@@ -197,6 +223,7 @@ def _run_on_langsmith(
         evaluators=EVALUATORS,
         experiment_prefix=prefix,
         max_concurrency=concurrency,
+        num_repetitions=repetitions,
         metadata={"max_rounds": max_rounds, **(metadata or {})},
     )
     rows = []
@@ -210,6 +237,7 @@ def _run_on_langsmith(
                 },
                 error=outputs.get("error", ""),
                 round_summaries=outputs.get("round_summaries", []),
+                round_feedback=outputs.get("round_feedback", []),
             )
         )
     return sorted(rows, key=lambda r: r.task_id)
@@ -227,6 +255,7 @@ def summarize(rows: list[TaskRow]) -> dict[str, float]:
         "passes_reference_tb": rate("passes_reference_tb"),
         "own_testbench_passed": rate("own_testbench_passed"),
         "false_positive": rate("false_positive"),
+        "false_alarm": rate("false_alarm"),
         "synthesizes": rate("synthesizes"),
         "mean_rounds": rate("rounds_used"),
     }

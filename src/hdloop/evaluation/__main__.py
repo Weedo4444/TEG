@@ -21,7 +21,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--prefix", required=True, help="experiment name, e.g. one-shot or loop")
     parser.add_argument("--tasks", nargs="*", help="task ids to run (default: all)")
     parser.add_argument("--langsmith", action="store_true", help="upload runs and scores")
-    parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument("--concurrency", type=int, default=1, help="tasks run in parallel")
+    parser.add_argument("--repeat", type=int, default=1, help="runs per task; the model is random")
     parser.add_argument("--out", type=Path, help="write the rows and the summary as JSON")
     args = parser.parse_args(argv)
 
@@ -41,23 +42,29 @@ def main(argv: list[str] | None = None) -> int:
         prefix=args.prefix,
         langsmith=args.langsmith,
         concurrency=args.concurrency,
+        repetitions=args.repeat,
         metadata={"model": settings.model},
     )
 
-    print(f"\n{'task':<12} {'rounds':>6} {'own tb':>7} {'reference':>10} {'synth':>6}")
-    for row in rows:
-        score = row.scores.get
-        line = (
-            f"{row.task_id:<12} {score('rounds_used', 0):>6.0f} "
-            f"{score('own_testbench_passed', 0):>7.0f} {score('passes_reference_tb', 0):>10.0f} "
-            f"{score('synthesizes', 0):>6.0f}"
+    print(f"\n{'task':<12} {'runs':>4} {'rounds':>7} {'own tb':>7} {'reference':>10} {'synth':>6}")
+    for task_id in sorted({row.task_id for row in rows}):
+        group = [row for row in rows if row.task_id == task_id]
+
+        def mean(key: str, group=group) -> float:
+            return sum(row.scores.get(key, 0.0) for row in group) / len(group)
+
+        errors = [row.error for row in group if row.error]
+        print(
+            f"{task_id:<12} {len(group):>4} {mean('rounds_used'):>7.1f} "
+            f"{mean('own_testbench_passed'):>7.2f} {mean('passes_reference_tb'):>10.2f} "
+            f"{mean('synthesizes'):>6.2f}" + (f"  ERROR {errors[0]}" if errors else "")
         )
-        print(line + (f"  ERROR {row.error}" if row.error else ""))
     summary = summarize(rows)
     print("\n" + "  ".join(f"{key}={value:.2f}" for key, value in summary.items()))
     if args.out:
         payload = {"summary": summary, "rows": [row.model_dump() for row in rows]}
-        args.out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+        text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+        args.out.write_text(text, encoding="utf-8", newline="\n")
     return 0
 
 

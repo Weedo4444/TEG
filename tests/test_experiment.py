@@ -135,4 +135,51 @@ def test_examples_carry_the_reference_testbench_out_of_the_model_input():
 
     assert "reference_testbench" not in example["inputs"]
     assert "module tb" in example["outputs"]["reference_testbench"]
-    assert len(EVALUATORS) == 6
+    assert len(EVALUATORS) == 7
+
+
+ALWAYS_FAILS_TB = """\
+module tb;
+  reg clk = 0;
+  reg rst = 1;
+  wire [3:0] count;
+  counter4 dut(.clk(clk), .rst(rst), .count(count));
+  initial begin
+    if (0) $display("TEST PASSED");
+    $display("TEST FAILED: this testbench is wrong");
+    $finish;
+  end
+endmodule
+"""
+
+
+def test_correct_design_rejected_by_a_wrong_testbench_is_a_false_alarm():
+    row = run(COUNTER.golden, ALWAYS_FAILS_TB)
+
+    assert row.scores["own_testbench_passed"] == 0
+    assert row.scores["passes_reference_tb"] == 1
+    assert row.scores["false_alarm"] == 1
+    assert row.scores["false_positive"] == 0
+    assert "this testbench is wrong" in row.round_feedback[0]
+
+
+def test_wrong_design_rejected_by_the_loop_is_not_a_false_alarm():
+    broken = COUNTER.mutated_designs()["step_by_two"]
+
+    row = run(broken, COUNTER.reference_testbench)
+
+    assert row.scores["false_alarm"] == 0
+
+
+def test_repetitions_run_each_task_several_times_and_number_them():
+    spec_agent = RunnableLambda(lambda _: counter4_spec())
+    coder = RunnableLambda(
+        lambda _: CodeBundle(design=COUNTER.golden, testbench=COUNTER.reference_testbench)
+    )
+
+    rows = run_experiment(
+        [COUNTER], spec_agent, coder, max_rounds=1, prefix="t", repetitions=3, concurrency=3
+    )
+
+    assert [row.repetition for row in rows] == [0, 1, 2]
+    assert all(row.scores["passes_reference_tb"] == 1 for row in rows)

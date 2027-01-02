@@ -129,3 +129,18 @@ def test_long_output_is_truncated():
 
     assert len(truncated) < len(text)
     assert "truncated 50 characters" in truncated
+
+
+def test_tools_never_read_from_the_console(monkeypatch, tmp_path):
+    seen = {}
+
+    def fake_subprocess_run(command, **kwargs):
+        seen.update(kwargs)
+        return proc()
+
+    monkeypatch.setattr(subprocess, "run", fake_subprocess_run)
+
+    hdl._run(["tool"], tmp_path, 5)
+
+    assert seen["stdin"] is subprocess.DEVNULL
+    assert seen["timeout"] == 5
